@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi CV — Diego Elizalde</title>
+  <link rel="stylesheet" href="style/style.css">
+  <style>
+    /* Barra superior de botones */
+    .top-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .action-btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      background-color: #222;
+      color: #fff;
+    }
+
+    .pdf-btn {
+      background-color: #b91c1c;
+      color: #fff;
+    }
+
+    body.dark-mode {
+      background-color: #121212;
+      color: #e4e4e7;
+    }
+
+    body.dark-mode .cv {
+      background-color: #1e1e24;
+      color: #e4e4e7;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    body.dark-mode h1,
+    body.dark-mode h2,
+    body.dark-mode strong {
+      color: #ffffff;
+    }
+
+    body.dark-mode .theme-btn {
+      background-color: #f4f4f5;
+      color: #121212;
+    }
+
+    /* Capa emergente para la imagen en grande */
+    #overlay-img {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    #overlay-img img {
+      max-width: 85%;
+      max-height: 85%;
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Estilos de la guitarra interactiva */
+    .guitarra-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 12px 0 16px 0;
+    }
+
+    .guitarra-svg {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .guitarra-svg:hover {
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .guitarra-tip {
+      font-size: 0.85rem;
+      opacity: 0.75;
+    }
+
+    /* Ocultar elementos interactivos al exportar a PDF */
+    @media print {
+      .top-actions,
+      .guitarra-box,
+      #overlay-img {
+        display: none !important;
+      }
+
+      body,
+      body.dark-mode {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .cv,
+      body.dark-mode .cv {
+        box-shadow: none !important;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Contenedor oculto para mostrar la imagen en grande -->
+  <div id="overlay-img">
+    <img src="https://i.pinimg.com/originals/6f/d5/e7/6fd5e77088865f1b7d4e6af9518a1cc5.jpg" alt="Sorpresa modo oscuro">
+  </div>
+
+  <main class="cv">
+    <div class="top-actions">
+      <button class="action-btn pdf-btn" onclick="window.print()">
+        📄 Descargar PDF
+      </button>
+      <button id="theme-toggle" class="action-btn theme-btn" onclick="cambiarTema()">
+        🌙 Modo oscuro
+      </button>
+    </div>
+
+    <header class="cv-header">
+      <img
+        id="profile-pic"
+        class="cv-photo"
+        src="img/profile.jpg"
+        alt="Foto de perfil"
+        width="140"
+        height="140"
+      >
+      <div class="cv-intro">
+        <h1>Diego Elizalde Lezaun</h1>
+        <p class="cv-role">Estudiante de Ingeniería Informática · UPNA</p>
+        <p class="cv-bio">
+          Soy un chico trabajador y honrado, al cual le gusta mucho estar al
+          mando de un equipo y con ganas de aprender. Siempre dispuesto a enfrentarme
+          a un nuevo reto.
+        </p>
+        <a class="btn-contact" href="mailto:elizalde.180467@e.unavarra.es">
+          Contáctame
+        </a>
+      </div>
+    </header>
+
+    <section class="cv-section">
+      <h2>Formación</h2>
+      <ul>
+        <li>
+          <strong>Grado en Ingeniería Informática</strong> Universidad Pública
+          de Navarra (UPNA)
+        </li>
+      </ul>
+    </section>
+
+    <section class="cv-section">
+      <h2>Habilidades</h2>
+      <ul>
+        <li>HTML y CSS</li>
+        <li>Git (control de versiones)</li>
+        <li>Programación (C, Python y R)</li>
+      </ul>
+    </section>
+
+    <section class="cv-section">
+      <h2>Hobbies</h2>
+      <ul>
+        <li>Tocar la guitarra</li>
+        <li>Jugar al balonmano</li>
+      </ul>
+
+      <!-- Guitarra SVG interactiva -->
+      <div class="guitarra-box">
+        <svg class="guitarra-svg" width="170" height="65" viewBox="0 0 220 80" onmouseenter="tocarMiMayor()" onclick="tocarMiMayor()">
+          <ellipse cx="48" cy="40" rx="34" ry="30" fill="#c86d2d" stroke="#5c2c0e" stroke-width="2.5"/>
+          <ellipse cx="82" cy="40" rx="24" ry="22" fill="#c86d2d" stroke="#5c2c0e" stroke-width="2.5"/>
+          <circle cx="72" cy="40" r="11" fill="#2b1407" stroke="#f3d299" stroke-width="2"/>
+          <rect x="30" y="29" width="6" height="22" rx="2" fill="#3e1d09"/>
+          <rect x="104" y="34" width="84" height="12" fill="#4a2511"/>
+          <polygon points="188,31 212,28 212,52 188,49" fill="#3e1d09"/>
+          <line x1="34" y1="36" x2="195" y2="36" stroke="#e5e7eb" stroke-width="0.9"/>
+          <line x1="34" y1="38.5" x2="195" y2="38.5" stroke="#e5e7eb" stroke-width="0.9"/>
+          <line x1="34" y1="41" x2="195" y2="41" stroke="#e5e7eb" stroke-width="0.9"/>
+          <line x1="34" y1="43.5" x2="195" y2="43.5" stroke="#e5e7eb" stroke-width="0.9"/>
+        </svg>
+        <span class="guitarra-tip">🎸 Pasa el ratón por la guitarra (Acorde Mi Mayor)</span>
+      </div>
+
+      <a class="btn-contact" href="https://www.cdbatalaya.com/" target="_blank" rel="noopener noreferrer">
+        Mi club
+      </a>
+    </section>
+
+    <section class="cv-section">
+      <h2>Idiomas</h2>
+      <ul>
+        <li><strong>Español:</strong> Nativo</li>
+        <li><strong>Inglés:</strong> Nivel B2</li>
+        <li><strong>Francés:</strong> Nivel A2</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    let temporizadorImagen;
+    let audioCtx = null;
+    let ultimoRasgueo = 0;
+
+    function cambiarTema() {
+      document.body.classList.toggle("dark-mode");
+      const esOscuro = document.body.classList.contains("dark-mode");
+      const btn = document.getElementById("theme-toggle");
+      const overlay = document.getElementById("overlay-img");
+
+      if (esOscuro) {
+        btn.textContent = "☀️ Modo claro";
+        overlay.style.display = "flex";
+
+        clearTimeout(temporizadorImagen);
+        temporizadorImagen = setTimeout(() => {
+          overlay.style.display = "none";
+        }, 3500);
+      } else {
+        btn.textContent = "🌙 Modo oscuro";
+        overlay.style.display = "none";
+      }
+    }
+
+    function tocarMiMayor() {
+      const ahora = Date.now();
+      if (ahora - ultimoRasgueo < 600) return;
+      ultimoRasgueo = ahora;
+
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      const frecuencias = [82.41, 123.47, 164.81, 207.65, 246.94, 329.63];
+
+      frecuencias.forEach((freq, indice) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const filtro = audioCtx.createBiquadFilter();
+
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+
+        filtro.type = "lowpass";
+        filtro.frequency.value = 1400;
+
+        const inicio = audioCtx.currentTime + indice * 0.035;
+
+        gain.gain.setValueAtTime(0.001, inicio);
+        gain.gain.exponentialRampToValueAtTime(0.16, inicio + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, inicio + 2.2);
+
+        osc.connect(filtro);
+        filtro.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(inicio);
+        osc.stop(inicio + 2.3);
+      });
+    }
+  </script>
+</body>
+</html>
